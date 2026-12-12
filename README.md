@@ -51,6 +51,30 @@ Additional FFmpeg arguments:
     --output-args       Additional FFmpeg output arguments.
 ```
 
+## Use as a Flutter asset transformer
+
+This package conforms to the [Flutter asset transformer](https://docs.flutter.dev/ui/assets/asset-transformation)
+contract: it is invoked with `dart run` and accepts `--input` and `--output`.
+Add it to your app's `pubspec.yaml` to transform assets at build time:
+
+```yaml
+dependencies:
+  ffmpeg_asset_transformer: ^1.0.0
+
+flutter:
+  assets:
+    - path: assets/audio/tone.wav
+      transformers:
+        - package: ffmpeg_asset_transformer
+          args: ['--format', 'mp3', '--audio-codec', 'libmp3lame', '--audio-bitrate', '192k']
+```
+
+The transformed asset is bundled at the same path with the new format.
+Note that `ffmpeg` must be installed on the machine running the build.
+
+See [`example/`](example/) for a minimal Flutter app that uses this package
+as an asset transformer.
+
 ## Examples
 
 The repository includes a test fixture at `test/fixtures/ffmpeg_test_tone.wav`
@@ -137,6 +161,10 @@ dart test
 
 Integration tests in `test/integration/` run against your local FFmpeg
 installation and are skipped automatically if FFmpeg cannot be found.
+`test/example/` additionally runs the widget tests in [`example/`](example/),
+which verify the asset transformer end-to-end (the bundled `tone.wav` is
+transcoded to MP3 at build time). These are skipped when Flutter or FFmpeg
+are not on `PATH`.
 
 ## Development
 

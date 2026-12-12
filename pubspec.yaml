@@ -1,5 +1,5 @@
 name: ffmpeg_asset_transformer
-description: A CLI tool for transcoding and transforming media assets with FFmpeg.
+description: A CLI tool for transcoding and transforming media assets with FFmpeg, usable as a Flutter asset transformer.
 version: 1.0.0
 topics:
   - ffmpeg
