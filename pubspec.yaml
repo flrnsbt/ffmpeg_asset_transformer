@@ -7,7 +7,7 @@ topics:
   - video
   - media
   - cli
-repository: 
+repository: https://github.com/flrnsbt/ffmpeg_asset_transformer
 homepage: 
 
 environment:
