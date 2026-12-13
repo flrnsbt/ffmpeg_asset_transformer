@@ -27,7 +27,10 @@ void main() {
 
   test('bundled tone.wav asset is transcoded to MP3', () async {
     final data = await rootBundle.load(AssetInfoPage.assetPath);
-    final bytes = data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
+    final bytes = data.buffer.asUint8List(
+      data.offsetInBytes,
+      data.lengthInBytes,
+    );
 
     expect(bytes, isNotEmpty);
     // The source asset is a RIFF/WAVE file; the transformer replaces it
