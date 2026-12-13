@@ -8,7 +8,7 @@ topics:
   - media
   - cli
 repository: https://github.com/flrnsbt/ffmpeg_asset_transformer
-homepage: 
+documentation: https://raw.githubusercontent.com/flrnsbt/ffmpeg_asset_transformer/refs/heads/main/README.md
 
 environment:
   sdk: '>=3.14.3 <4.0.0'
